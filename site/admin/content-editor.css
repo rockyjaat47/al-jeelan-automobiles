@@ -1,0 +1,191 @@
+#content-editor {
+  --cms-inset: clamp(0.9rem, 3vw, 1.75rem);
+  min-width: 0;
+}
+
+#content-editor > .notice {
+  margin: 0 0 0.75rem;
+}
+
+#content-editor .cms-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+#content-editor .cms-section-picker {
+  width: min(100%, 24rem);
+  flex: 1 1 14rem;
+}
+
+#content-editor .cms-toolbar .button,
+#content-editor .cms-action-buttons .button,
+#content-editor .cms-upload .button {
+  flex-shrink: 0;
+}
+
+#content-editor .cms-form {
+  padding: var(--cms-inset) var(--cms-inset) 0;
+}
+
+#content-editor .cms-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem;
+  border: 0;
+}
+
+#content-editor .cms-fields legend {
+  margin-bottom: 0.9rem;
+  padding: 0;
+  font-size: clamp(1.12rem, 2.5vw, 1.32rem);
+  font-weight: 740;
+  letter-spacing: -0.03em;
+}
+
+#content-editor .cms-field {
+  display: grid;
+  min-width: 0;
+  gap: 0.35rem;
+}
+
+#content-editor .cms-field .feedback,
+#content-editor .cms-last-published {
+  margin: 0;
+}
+
+#content-editor .cms-field .feedback {
+  font-size: 0.875rem;
+}
+
+#content-editor .cms-field :is(input, textarea)[aria-invalid="true"] {
+  border-color: var(--warning);
+}
+
+#content-editor .cms-wide {
+  grid-column: 1 / -1;
+}
+
+#content-editor .cms-field-help {
+  font-size: 0.875rem;
+}
+
+#content-editor .cms-image-preview {
+  display: grid;
+  min-height: 5rem;
+  max-width: 24rem;
+  margin: 0.4rem 0;
+  overflow: hidden;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  color: var(--muted);
+  background: var(--paper);
+  font-size: 0.875rem;
+}
+
+#content-editor .cms-image-preview img {
+  display: block;
+  width: 100%;
+  height: 9.5rem;
+  object-fit: contain;
+}
+
+#content-editor .cms-image-preview span {
+  padding: 0.75rem;
+}
+
+#content-editor .cms-upload {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+#content-editor .cms-file-label {
+  max-width: 24rem;
+  min-width: 0;
+  flex: 1 1 14rem;
+}
+
+#content-editor .cms-file-label input {
+  padding: 0.48rem;
+}
+
+#content-editor .cms-file-label input::file-selector-button {
+  padding: 0.3rem 0.38rem;
+  border: 1px solid var(--line);
+  border-radius: 0.3rem;
+  color: var(--teal);
+  background: var(--paper);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+#content-editor .cms-actions {
+  position: sticky;
+  z-index: 1;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 1.2rem calc(-1 * var(--cms-inset)) 0;
+  padding: 0.75rem var(--cms-inset);
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 1rem 1rem;
+  background: #fff;
+}
+
+#content-editor .cms-draft-info {
+  flex: 1 1 11rem;
+  min-width: 0;
+}
+
+#content-editor .cms-change-state {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 720;
+}
+
+#content-editor .cms-last-published {
+  font-size: 0.82rem;
+}
+
+#content-editor .cms-draft-info .feedback {
+  margin: 0.2rem 0 0;
+}
+
+#content-editor .cms-action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+@media (max-width: 36rem) {
+  #content-editor .cms-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #content-editor .cms-toolbar,
+  #content-editor .cms-upload {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  #content-editor .cms-section-picker,
+  #content-editor .cms-file-label {
+    width: 100%;
+  }
+
+  #content-editor .cms-actions {
+    position: static;
+  }
+
+  #content-editor .cms-action-buttons {
+    flex: 1 1 100%;
+  }
+}

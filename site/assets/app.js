@@ -1,9 +1,6 @@
 import { config } from './config.js';
+import { backendConfigured, dataApi, normalizePhone, setStatus, whatsappUrl } from './service.js';
 
-const whatsappNumber = '919090705998';
-const projectUrl = config.supabaseUrl.trim().replace(/\/+$/, '');
-const publishableKey = config.supabasePublishableKey.trim();
-const backendConfigured = Boolean(projectUrl && publishableKey);
 
 const categories = {
   used_vehicle: 'Second-hand vehicle',
@@ -16,32 +13,6 @@ const topicReplies = {
   scrap_vehicle: 'We buy scrap and accident-damaged vehicles. Share the make, model, condition and location. You can attach photos in WhatsApp.',
   scrap_machinery: 'We buy scrap machinery items. Share the equipment type, approximate size or weight, condition and location with the team.',
 };
-
-function whatsappUrl(message) {
-  const url = new URL(`https://wa.me/${whatsappNumber}`);
-  url.searchParams.set('text', message);
-  return url.href;
-}
-
-function setStatus(element, message, kind = '') {
-  element.textContent = message;
-  element.hidden = !message;
-  element.dataset.kind = kind;
-}
-
-async function dataApi(path, options = {}) {
-  const controller = new AbortController();
-  const timeout = window.setTimeout(() => controller.abort(), 12000);
-  try {
-    return await fetch(`${projectUrl}/rest/v1/${path}`, {
-      ...options,
-      signal: controller.signal,
-      headers: { apikey: publishableKey, ...options.headers },
-    });
-  } finally {
-    window.clearTimeout(timeout);
-  }
-}
 
 function setUpNavigation() {
   const toggle = document.getElementById('nav-toggle');
@@ -70,14 +41,6 @@ function setUpNavigation() {
       toggle.focus();
     }
   });
-}
-
-function normalizePhone(value) {
-  if (!/^\+?[0-9()\s-]+$/.test(value)) return '';
-  const digits = value.replace(/\D/g, '');
-  if (digits.length === 12 && digits.startsWith('91')) return digits.slice(2);
-  if (digits.length === 11 && digits.startsWith('0')) return digits.slice(1);
-  return digits;
 }
 
 function setUpEnquiry() {
@@ -226,8 +189,12 @@ function chatReply(message) {
   if (/\b(prices?|quotes?|rates?|value|cost|offers?|kitna|daam|paisa)\b/.test(text)) {
     return 'The team can review your item after getting its condition and location. Send the details and any photos on WhatsApp so they can follow up about a price.';
   }
+  if (/\b(booking|book|appointment|slot|callback|inspection|track)\b/.test(text)) {
+    return 'Use Book a slot on this page to request a callback or inspection. If you already have a reference, open Track a booking and enter the mobile number you used.';
+  }
   if (/\b(address|location|visit|shop|where|cuttack|kahan)\b/.test(text)) {
-    return 'You’ll find Al-Jeelan Automobiles at Jobra Masjid Road, Cuttack, Odisha 753003. Call 9090705998 to confirm before visiting.';
+    const address = document.querySelector('[data-edit="contact.address"]')?.textContent.trim();
+    return address ? `Find us at ${address}. Call 9090705998 to confirm before visiting.` : 'Open Contact for our address and directions. Call 9090705998 to confirm before visiting.';
   }
   if (/\b(phone|number|call|contact|email|mail)\b/.test(text)) {
     return 'Call or WhatsApp 9090705998. You can also email aljeelanautomobiles@gmail.com.';

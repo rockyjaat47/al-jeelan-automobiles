@@ -1,4 +1,6 @@
 import { config } from '../assets/config.js';
+import { createBookingManager } from './bookings.js';
+import { createContentEditor } from './content-editor.js';
 
 const $ = (selector) => document.querySelector(selector);
 const signInForm = $('#sign-in-form');
@@ -25,6 +27,8 @@ const fullDate = new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeSty
 const pageSize = 20;
 const connection = getConnection();
 const sessionKey = `al-jeelan-admin:${location.pathname.replace(/index\.html$/, '')}:${connection?.url}`;
+const bookingManager = createBookingManager({ request: adminRequest, categories });
+const contentEditor = createContentEditor({ request: adminRequest, upload: uploadWebsiteImage });
 
 let session;
 let selectedEnquiry;
@@ -103,6 +107,8 @@ function clearSession() {
   page = 0;
   enquiriesRequest += 1;
   settingsRequest += 1;
+  bookingManager.reset();
+  contentEditor.reset();
   if (dialog.open) dialog.close();
   $('#enquiry-rows').replaceChildren();
   $('#detail-fields').replaceChildren();
@@ -120,15 +126,15 @@ function clearSession() {
   storeCredentials(null);
 }
 
-async function apiRequest(path, { method = 'GET', body, token, prefer, signal } = {}) {
+async function apiRequest(path, { method = 'GET', body, token, prefer, signal, contentType = 'application/json' } = {}) {
   const headers = { apikey: connection.key };
   if (token) headers.Authorization = `Bearer ${token}`;
-  if (body) headers['Content-Type'] = 'application/json';
+  if (body !== undefined) headers['Content-Type'] = contentType;
   if (prefer) headers.Prefer = prefer;
   const response = await fetch(`${connection.url}${path}`, {
     method,
     headers,
-    body: body ? JSON.stringify(body) : undefined,
+    body: contentType === 'application/json' ? JSON.stringify(body) : body,
     cache: 'no-store',
     signal,
   });
@@ -161,12 +167,10 @@ async function refreshSession(current) {
   return current.refresh;
 }
 
-async function adminRequest(table, params = {}, options = {}) {
+async function sessionRequest(path, options) {
   const current = session;
   if (!current) throw new DOMException('No active session', 'AbortError');
   const signal = current.controller.signal;
-  const query = new URLSearchParams(params);
-  const path = `/rest/v1/${table}?${query}`;
   if (current.credentials.expiresAt <= Date.now() + 30000) await refreshSession(current);
   const token = current.credentials.token;
   try {
@@ -177,6 +181,21 @@ async function adminRequest(table, params = {}, options = {}) {
     signal.throwIfAborted();
     return apiRequest(path, { ...options, token: current.credentials.token, signal });
   }
+}
+
+function adminRequest(table, params = {}, options = {}) {
+  const query = new URLSearchParams(params);
+  return sessionRequest(`/rest/v1/${table}?${query}`, options);
+}
+
+async function uploadWebsiteImage(file) {
+  const extensions = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
+  if (!Object.hasOwn(extensions, file.type) || file.size === 0 || file.size > 4 * 1024 * 1024) {
+    throw new Error('Choose a JPG, PNG or WebP image up to 4 MB.');
+  }
+  const path = `website-media/${crypto.randomUUID()}.${extensions[file.type]}`;
+  await sessionRequest(`/storage/v1/object/${path}`, { method: 'POST', body: file, contentType: file.type });
+  return `${connection.url}/storage/v1/object/public/${path}`;
 }
 
 async function isAdministrator() {
@@ -243,7 +262,9 @@ function openView(view) {
   }
   $(`#${view}-title`).focus();
   if (view === 'enquiries') loadEnquiries();
-  else loadSettings();
+  if (view === 'bookings') bookingManager.load();
+  if (view === 'content') contentEditor.load();
+  if (view === 'settings') loadSettings();
 }
 
 function resultCount(response) {
@@ -495,7 +516,9 @@ async function initialize() {
 }
 
 signInForm.addEventListener('submit', signIn);
-$('#sign-out').addEventListener('click', signOut);
+$('#sign-out').addEventListener('click', () => {
+  if (!contentEditor.hasChanges() || window.confirm('Discard unsaved website edits and sign out?')) signOut();
+});
 $('#refresh-enquiries').addEventListener('click', loadEnquiries);
 $('#refresh-settings').addEventListener('click', loadSettings);
 for (const button of navButtons) button.addEventListener('click', () => openView(button.dataset.view));

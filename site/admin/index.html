@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https: blob:; connect-src 'self' https:; base-uri 'none'; form-action 'none'">
   <meta name="theme-color" content="#101b1a">
   <title>Admin · Al-Jeelan Automobiles</title>
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./admin.css">
+  <link rel="stylesheet" href="./content-editor.css">
   <script type="module" src="./admin.js"></script>
 </head>
 <body>
@@ -23,6 +24,8 @@
         <p class="rail-caption">Workspace</p>
         <nav class="rail-links">
           <button type="button" data-view="enquiries" aria-current="page">Enquiries</button>
+          <button type="button" data-view="bookings">Bookings</button>
+          <button type="button" data-view="content">Website content</button>
           <button type="button" data-view="settings">Website settings</button>
         </nav>
       </div>
@@ -36,7 +39,7 @@
       <section id="sign-in-view" class="login" aria-labelledby="sign-in-title">
         <div class="login-card">
           <h1 id="sign-in-title">Admin sign in</h1>
-          <p class="muted">Manage enquiries and update your website.</p>
+          <p class="muted">Manage enquiries, appointments and website content.</p>
           <p id="setup-note" class="notice" hidden>Connect the site to your Supabase project to enable sign in. Setup instructions are in the project README.</p>
           <noscript><p class="notice">Enable JavaScript to sign in and manage the website.</p></noscript>
           <form id="sign-in-form">
@@ -94,6 +97,67 @@
         </section>
       </section>
 
+      <section id="bookings-view" class="view" aria-labelledby="bookings-title" hidden>
+        <header class="view-header">
+          <div>
+            <h1 id="bookings-title" tabindex="-1">Bookings</h1>
+            <p class="muted">Confirm, reschedule or cancel inspection and callback requests.</p>
+          </div>
+          <button id="refresh-bookings" class="button secondary" type="button">Refresh bookings</button>
+        </header>
+
+        <section class="panel table-panel" aria-label="Booking requests">
+          <form id="booking-filters" class="filters booking-filters" role="search" aria-label="Filter bookings">
+            <label class="search-field">Search bookings<input name="search" type="search" placeholder="Reference, name, phone or area" maxlength="80"></label>
+            <label>Status<select name="status">
+              <option value="all">All statuses</option>
+              <option value="requested">Requested</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select></label>
+            <label>Appointment<select name="kind">
+              <option value="all">Both types</option>
+              <option value="inspection">Inspection</option>
+              <option value="callback">Callback</option>
+            </select></label>
+            <button class="button secondary" type="submit">Search</button>
+          </form>
+          <p id="bookings-feedback" class="feedback" aria-live="polite"></p>
+          <div class="table-wrap" id="bookings-table-wrap" hidden>
+            <table role="table">
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th role="columnheader" scope="col">Customer</th>
+                  <th role="columnheader" scope="col">Booking</th>
+                  <th role="columnheader" scope="col">Appointment</th>
+                  <th role="columnheader" scope="col">Status</th>
+                  <th role="columnheader" scope="col"><span class="sr-only">Action</span></th>
+                </tr>
+              </thead>
+              <tbody id="booking-rows" role="rowgroup"></tbody>
+            </table>
+          </div>
+          <div class="pagination" id="booking-pagination" hidden>
+            <p id="booking-page-info" class="muted" aria-live="polite"></p>
+            <div>
+              <button class="button secondary" id="booking-previous" type="button">Previous</button>
+              <button class="button secondary" id="booking-next" type="button">Next</button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section id="content-view" class="view" aria-labelledby="content-title" hidden>
+        <header class="view-header">
+          <div>
+            <h1 id="content-title" tabindex="-1">Website content</h1>
+            <p class="muted">Edit the public site’s text and images.</p>
+          </div>
+        </header>
+        <div id="content-editor"></div>
+      </section>
+
       <section id="settings-view" class="view" aria-labelledby="settings-title" hidden>
         <header class="view-header">
           <div>
@@ -145,6 +209,45 @@
         </fieldset>
       </form>
       <p id="edit-feedback" class="feedback" aria-live="polite"></p>
+    </div>
+  </dialog>
+
+  <dialog id="booking-dialog" aria-labelledby="booking-detail-title">
+    <div class="dialog-header">
+      <h2 id="booking-detail-title">Booking details</h2>
+      <form method="dialog"><button class="button secondary" aria-label="Close booking details">Close</button></form>
+    </div>
+    <div class="dialog-body">
+      <dl id="booking-detail-fields" class="details"></dl>
+      <div class="customer-actions">
+        <a id="booking-call" class="button secondary">Call customer</a>
+        <a id="booking-whatsapp" class="button secondary" target="_blank" rel="noopener noreferrer">WhatsApp draft</a>
+      </div>
+      <form id="edit-booking-form">
+        <fieldset id="edit-booking-fields">
+          <label>Status<select name="status">
+            <option value="requested">Requested</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select></label>
+          <div class="booking-schedule-fields">
+            <label>Assigned date<input type="date" name="scheduled_date"></label>
+            <label>Assigned time window<select name="scheduled_window">
+              <option value="">Choose a window</option>
+              <option value="morning">Morning</option>
+              <option value="afternoon">Afternoon</option>
+              <option value="evening">Evening</option>
+            </select></label>
+          </div>
+          <button class="button secondary use-preferred-slot" id="booking-use-preferred" type="button">Use customer’s preferred slot</button>
+          <p class="muted field-help">The assigned date and time window appear in the customer’s booking tracker. Times are in IST.</p>
+          <label>Private notes<textarea name="notes" rows="3" maxlength="2000" aria-describedby="booking-notes-help"></textarea></label>
+          <p class="muted field-help" id="booking-notes-help">Visible to signed-in administrators.</p>
+          <button class="button primary" type="submit">Save booking</button>
+        </fieldset>
+      </form>
+      <p id="edit-booking-feedback" class="feedback" aria-live="polite"></p>
     </div>
   </dialog>
 </body>

@@ -1,6 +1,6 @@
 # Al-Jeelan Automobiles
 
-A website for a Cuttack business that buys scrap vehicles, scrap machinery and second-hand vehicles. Customers can call, email, open a WhatsApp enquiry or use the site's automated chat to get help. The separate admin panel manages enquiries submitted through the website and lets the business update its public announcement and social links.
+A website for a Cuttack business that buys scrap vehicles, scrap machinery and second-hand vehicles. Customers can request a quote, reach the team by phone or WhatsApp, and request or track an inspection or callback. The admin panel manages enquiries and bookings, edits public website content, uploads website photos, and updates social links.
 
 ## Preview locally
 
@@ -14,7 +14,7 @@ Open [the home page](http://localhost:8000/) or [the admin panel](http://localho
 
 ## Enable website enquiries and admin sign-in
 
-1. Create a [Supabase project](https://supabase.com/dashboard). In its SQL Editor, run the full contents of `supabase/setup.sql`. It installs the database tables and access policies.
+1. Create a [Supabase project](https://supabase.com/dashboard). In its SQL Editor, run the full contents of `supabase/setup.sql`, followed by `supabase/migrations/002_content_and_bookings.sql`. They install the database tables, access policies, and website photo storage. For an existing site that already has the initial setup, run only the new migration before publishing the frontend update.
 2. In **Authentication → Users**, create the first administrator with a strong password and enable **Auto Confirm User**. Copy the user's UUID. Disable public sign-ups in **Authentication → Configuration**. [Supabase Auth settings](https://supabase.com/docs/guides/auth/general-configuration)
 3. Run the following in the SQL Editor after replacing `<AUTH_USER_UUID>` with that user's UUID.
 
@@ -30,6 +30,13 @@ Open [the home page](http://localhost:8000/) or [the admin panel](http://localho
 WhatsApp enquiries and chat handoffs go to the business's WhatsApp inbox. Website form submissions go to the admin dashboard once Supabase is configured.
 
 Set the business's actual Instagram and Facebook profile URLs in the admin panel or enter HTTPS profile URLs as defaults in `site/assets/config.js`. Leave the fields blank until the business shares the URLs. To remove a profile link entirely, clear it in both places.
+
+## Manage content and bookings
+
+- Open **Website content** in the admin panel. Choose a section, edit the copy or photo, and select **Publish changes**. Visitors see the saved copy on their next page load. Resetting a section restores the copy and photos bundled with the website. Search and sharing previews that read raw HTML use the bundled metadata.
+- The photo uploader accepts JPG, PNG and WebP files up to 4 MiB. Use it for public business photos. The first deployment includes illustrative photos that the admin can replace.
+- Visitors can request an inspection or callback and choose a preferred date and time window in India time. The admin can confirm, reschedule, complete or cancel the request, keep notes and open a WhatsApp draft. The booking reference and original mobile number show appointment status without disclosing private notes or contact details.
+- **Website settings** stores the announcement and social profile links. The site's phone and email are fixed to the approved contact details.
 
 ## Repository and static hosting
 

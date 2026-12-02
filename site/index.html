@@ -3,133 +3,172 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Sell your second-hand vehicle, scrap vehicle or scrap machinery to Al-Jeelan Automobiles in Cuttack, Odisha. Get in touch for a quote.">
+  <meta name="description" data-content-section="Search and sharing" data-edit="seo.description" data-edit-label="Page description" data-edit-kind="meta" data-edit-max="200" content="Sell your second-hand vehicle, scrap vehicle or scrap machinery to Al-Jeelan Automobiles in Cuttack, Odisha. Get in touch for a quote.">
   <meta name="theme-color" content="#14221e">
-  <meta property="og:title" content="Al-Jeelan Automobiles | Sell your vehicle in Cuttack">
-  <meta property="og:description" content="Get a quote for your second-hand vehicle, scrap vehicle or scrap machinery in Cuttack.">
+  <meta property="og:title" data-content-section="Search and sharing" data-edit="seo.title" data-edit-label="Page title" data-edit-kind="meta" data-edit-max="100" content="Al-Jeelan Automobiles | Sell your vehicle in Cuttack">
+  <meta property="og:description" data-edit="seo.description" data-edit-kind="meta" content="Get a quote for your second-hand vehicle, scrap vehicle or scrap machinery in Cuttack.">
   <meta property="og:type" content="website">
-  <title>Al-Jeelan Automobiles | Sell your vehicle in Cuttack</title>
+  <title data-edit="seo.title">Al-Jeelan Automobiles | Sell your vehicle in Cuttack</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="preload" href="assets/hero.jpg" as="image">
   <link rel="stylesheet" href="assets/site.css">
   <script type="module" src="assets/app.js"></script>
+  <script type="module" src="assets/booking.js"></script>
+  <script type="module" src="assets/hydrate-content.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
+  <header class="site-header" data-content-section="Brand and navigation">
     <div class="container header-row">
       <a class="brand" href="#top" aria-label="Al-Jeelan Automobiles home">
-        <img src="assets/mark.svg" width="43" height="43" alt="">
-        <span class="brand-text">Al-Jeelan<span>Automobiles</span></span>
+        <img src="assets/mark.svg" width="43" height="43" alt="" data-edit="brand.mark" data-edit-kind="image" data-edit-label="Logo image">
+        <span class="brand-text"><b data-edit="brand.name" data-edit-label="Business name">Al-Jeelan</b><span data-edit="brand.line" data-edit-label="Business name second line">Automobiles</span></span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
         <button class="menu-toggle icon-button" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Toggle navigation">
           <svg aria-hidden="true"><use href="assets/icons.svg#menu"></use></svg>
         </button>
         <div id="site-menu" class="site-menu">
-          <a href="#what-we-buy">What we buy</a>
-          <a href="#how-it-works">How it works</a>
-          <a href="#contact">Contact</a>
+          <a href="#what-we-buy" data-edit="nav.services" data-edit-label="Services link">What we buy</a>
+          <a href="#how-it-works" data-edit="nav.process" data-edit-label="Process link">How it works</a>
+          <a href="#booking" data-edit="nav.booking" data-edit-label="Booking link">Book a visit</a>
+          <a href="#contact" data-edit="nav.contact" data-edit-label="Contact link">Contact</a>
         </div>
       </nav>
       <div class="header-actions">
         <a class="header-phone" href="tel:+919090705998"><svg aria-hidden="true"><use href="assets/icons.svg#phone"></use></svg><span>9090705998</span></a>
-        <a class="button button-dark header-quote" href="#enquiry">Get a quote</a>
+        <a class="button button-dark header-quote" href="#enquiry" data-edit="nav.quote" data-edit-label="Quote button">Get a quote</a>
       </div>
     </div>
   </header>
   <main id="main">
     <div id="top"></div>
     <p class="site-announcement" id="site-announcement" hidden></p>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-image" aria-hidden="true"></div>
+    <section class="hero" aria-labelledby="hero-title" data-content-section="Homepage hero">
+      <div class="hero-image" aria-hidden="true"><img src="assets/hero.jpg" width="1440" height="960" alt="" fetchpriority="high" data-edit="hero.image" data-edit-kind="image" data-edit-label="Hero photo"></div>
       <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow hero-location"><svg aria-hidden="true"><use href="assets/icons.svg#pin"></use></svg>Cuttack, Odisha</p>
-          <h1 id="hero-title">Sell your vehicle.<br><span>Let’s talk.</span></h1>
-          <p class="hero-description">Second-hand vehicles, accident and scrap vehicles, or old machinery. Tell us what you’re selling.</p>
+          <p class="eyebrow hero-location"><svg aria-hidden="true"><use href="assets/icons.svg#pin"></use></svg><span data-edit="hero.location" data-edit-label="Location label">Cuttack, Odisha</span></p>
+          <h1 id="hero-title"><span class="headline-main" data-edit="hero.title" data-edit-label="Headline">Sell your vehicle.</span><br><span class="headline-accent" data-edit="hero.accent" data-edit-label="Highlighted headline">Let’s talk.</span></h1>
+          <p class="hero-description" data-edit="hero.description" data-edit-label="Hero introduction" data-edit-kind="multiline">Sell a second-hand vehicle, accident-damaged vehicle or old machinery in Cuttack. Share the condition and location to start a quote or request an inspection.</p>
           <div class="hero-actions">
-            <a class="button button-lime" href="#enquiry">Get a quote</a>
-            <a class="button button-on-dark" href="https://wa.me/919090705998" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="assets/icons.svg#whatsapp"></use></svg>WhatsApp us</a>
+            <a class="button button-lime" href="#enquiry" data-edit="hero.quote" data-edit-label="Quote button">Get a quote</a>
+            <a class="button button-on-dark" href="https://wa.me/919090705998" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="assets/icons.svg#whatsapp"></use></svg><span data-edit="hero.whatsapp" data-edit-label="WhatsApp button">WhatsApp us</span></a>
           </div>
+          <a href="#booking" class="hero-booking"><svg aria-hidden="true"><use href="assets/icons.svg#calendar"></use></svg><span data-edit="hero.booking" data-edit-label="Booking link">Request an inspection or callback</span></a>
         </div>
       </div>
     </section>
 
-    <section class="section services" id="what-we-buy" aria-labelledby="services-title">
+    <section class="section services" id="what-we-buy" aria-labelledby="services-title" data-content-section="Services introduction">
       <div class="container">
         <div class="section-heading">
           <div>
-            <p class="eyebrow section-label">Our services</p>
-            <h2 id="services-title">What we buy</h2>
+            <p class="eyebrow section-label" data-edit="services.label" data-edit-label="Section label">Our services</p>
+            <h2 id="services-title" data-edit="services.title" data-edit-label="Section heading">What we buy</h2>
           </div>
-          <p>From vehicles that are still running to equipment at the end of its working life.</p>
+          <p data-edit="services.description" data-edit-kind="multiline" data-edit-label="Section introduction">We review each vehicle or machine on its own condition. Choose a category to see what to share with our team.</p>
         </div>
         <div class="service-grid">
-          <article class="service-card">
-            <img src="assets/used-vehicle.jpg" width="506" height="320" alt="Silver second-hand hatchback" loading="lazy">
+          <article class="service-card" data-content-section="Second-hand vehicles">
+            <img src="assets/used-vehicle.jpg" width="506" height="320" alt="Silver second-hand hatchback" loading="lazy" data-edit="service.used.image" data-edit-kind="image" data-edit-label="Service photo" data-edit-alt="service.used.alt">
             <div class="service-body">
               <div class="service-icon"><svg aria-hidden="true"><use href="assets/icons.svg#car"></use></svg></div>
-              <h3>Second-hand vehicles</h3>
-              <p>All types of second-hand vehicles, including cars and commercial vehicles.</p>
-              <a class="text-action" href="#enquiry" data-category="used_vehicle">Get a used vehicle quote</a>
+              <h3 data-edit="service.used.title" data-edit-label="Service title">Second-hand vehicles</h3>
+              <p data-edit="service.used.description" data-edit-kind="multiline" data-edit-label="Service description">Cars and commercial vehicles, including items with age-related wear. Share the make, model, year, mileage and running condition.</p>
+              <details class="service-details"><summary data-edit="service.used.tip_title" data-edit-label="Details heading">What helps us assess it</summary><p data-edit="service.used.tip" data-edit-kind="multiline" data-edit-label="Details copy">Clear photos of the exterior and interior, mileage, known repairs and any ownership documents you have.</p></details>
+              <a class="text-action" href="#enquiry" data-category="used_vehicle" data-edit="service.used.quote" data-edit-label="Quote button">Get a used vehicle quote</a>
             </div>
           </article>
-          <article class="service-card">
-            <img src="assets/scrap-vehicle.jpg" width="506" height="320" alt="Damaged car at a vehicle scrapyard" loading="lazy">
+          <article class="service-card" data-content-section="Scrap vehicles">
+            <img src="assets/scrap-vehicle.jpg" width="506" height="320" alt="Damaged car at a vehicle scrapyard" loading="lazy" data-edit="service.scrap.image" data-edit-kind="image" data-edit-label="Service photo" data-edit-alt="service.scrap.alt">
             <div class="service-body">
               <div class="service-icon"><svg aria-hidden="true"><use href="assets/icons.svg#recycle"></use></svg></div>
-              <h3>Scrap vehicles</h3>
-              <p>Accident-damaged, non-running and end-of-life vehicles.</p>
-              <a class="text-action" href="#enquiry" data-category="scrap_vehicle">Get a scrap vehicle quote</a>
+              <h3 data-edit="service.scrap.title" data-edit-label="Service title">Scrap vehicles</h3>
+              <p data-edit="service.scrap.description" data-edit-kind="multiline" data-edit-label="Service description">Accident-damaged, non-running and end-of-life vehicles. Tell us whether the vehicle can move and which parts are damaged or missing.</p>
+              <details class="service-details"><summary data-edit="service.scrap.tip_title" data-edit-label="Details heading">What helps us assess it</summary><p data-edit="service.scrap.tip" data-edit-kind="multiline" data-edit-label="Details copy">A wide photo of the vehicle, photos of damaged areas, the model and the location where it is currently kept.</p></details>
+              <a class="text-action" href="#enquiry" data-category="scrap_vehicle" data-edit="service.scrap.quote" data-edit-label="Quote button">Get a scrap vehicle quote</a>
             </div>
           </article>
-          <article class="service-card">
-            <img src="assets/scrap-machinery.jpg" width="506" height="320" alt="Yellow excavator in an industrial workshop yard" loading="lazy">
+          <article class="service-card" data-content-section="Scrap machinery">
+            <img src="assets/scrap-machinery.jpg" width="506" height="320" alt="Yellow excavator in an industrial workshop yard" loading="lazy" data-edit="service.machinery.image" data-edit-kind="image" data-edit-label="Service photo" data-edit-alt="service.machinery.alt">
             <div class="service-body">
               <div class="service-icon"><svg aria-hidden="true"><use href="assets/icons.svg#machine"></use></svg></div>
-              <h3>Scrap machinery</h3>
-              <p>Old industrial machinery, workshop equipment and machinery parts.</p>
-              <a class="text-action" href="#enquiry" data-category="scrap_machinery">Get a machinery quote</a>
+              <h3 data-edit="service.machinery.title" data-edit-label="Service title">Scrap machinery</h3>
+              <p data-edit="service.machinery.description" data-edit-kind="multiline" data-edit-label="Service description">Old industrial machinery, workshop equipment and machine parts. Share what the equipment was used for, its condition and where it is stored.</p>
+              <details class="service-details"><summary data-edit="service.machinery.tip_title" data-edit-label="Details heading">What helps us assess it</summary><p data-edit="service.machinery.tip" data-edit-kind="multiline" data-edit-label="Details copy">The machine type, approximate dimensions or weight, whether it is assembled, and photos of the machine and access area.</p></details>
+              <a class="text-action" href="#enquiry" data-category="scrap_machinery" data-edit="service.machinery.quote" data-edit-label="Quote button">Get a machinery quote</a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section process" id="how-it-works" aria-labelledby="process-title">
+    <section class="section process" id="how-it-works" aria-labelledby="process-title" data-content-section="Selling process">
       <div class="container process-layout">
         <div>
-          <p class="eyebrow section-label">How it works</p>
-          <h2 id="process-title">From first enquiry<br class="desktop-break"> to an offer</h2>
-          <a class="text-action process-link" href="#enquiry">Start your enquiry</a>
+          <p class="eyebrow section-label" data-edit="process.label" data-edit-label="Section label">How it works</p>
+          <h2 id="process-title" data-edit="process.title" data-edit-label="Section heading">From first enquiry to an offer</h2>
+          <p class="section-intro" data-edit="process.description" data-edit-kind="multiline" data-edit-label="Process introduction">Start with an enquiry or request a callback. If we need a closer look, we’ll discuss an inspection with you.</p>
+          <a class="text-action process-link" href="#enquiry" data-edit="process.quote" data-edit-label="Quote link">Start your enquiry</a>
         </div>
         <ol class="steps">
-          <li><span class="step-number" aria-hidden="true">1</span><div><h3>Tell us what you are selling</h3><p>Share the type of vehicle or machinery, its condition and where it’s located.</p></div></li>
-          <li><span class="step-number" aria-hidden="true">2</span><div><h3>Discuss the details</h3><p>Our team can ask for photos or more information to assess the item.</p></div></li>
-          <li><span class="step-number" aria-hidden="true">3</span><div><h3>Review the offer</h3><p>If we can make an offer, you decide whether to proceed.</p></div></li>
+          <li><span class="step-number" aria-hidden="true">1</span><div><h3 data-edit="process.step1_title" data-edit-label="Step 1 title">Share the item details</h3><p data-edit="process.step1_copy" data-edit-kind="multiline" data-edit-label="Step 1 details">Tell us what you are selling, whether it runs and where you keep it. Use the quote form or send photos on WhatsApp.</p></div></li>
+          <li><span class="step-number" aria-hidden="true">2</span><div><h3 data-edit="process.step2_title" data-edit-label="Step 2 title">Arrange the next step</h3><p data-edit="process.step2_copy" data-edit-kind="multiline" data-edit-label="Step 2 details">Our team can call you to discuss the details. If an inspection would help, use the booking form to share a convenient date and time window.</p></div></li>
+          <li><span class="step-number" aria-hidden="true">3</span><div><h3 data-edit="process.step3_title" data-edit-label="Step 3 title">Review the offer</h3><p data-edit="process.step3_copy" data-edit-kind="multiline" data-edit-label="Step 3 details">If we can make an offer, we’ll discuss it with you. Ask about any paperwork or transport arrangements before deciding whether to proceed.</p></div></li>
         </ol>
       </div>
     </section>
 
-    <section class="section enquiry-section" id="enquiry" aria-labelledby="enquiry-title">
+    <section class="section checklist" id="checklist" aria-labelledby="checklist-title" data-content-section="Checklist for sellers">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow section-label" data-edit="checklist.label" data-edit-label="Section label">Prepare your details</p>
+            <h2 id="checklist-title" data-edit="checklist.title" data-edit-label="Section heading">Your selling checklist</h2>
+          </div>
+          <p data-edit="checklist.description" data-edit-kind="multiline" data-edit-label="Section introduction">A few details and clear photos help the team understand your item before a call or visit.</p>
+        </div>
+        <div class="checklist-grid">
+          <article class="checklist-card">
+            <span class="service-icon"><svg aria-hidden="true"><use href="assets/icons.svg#car"></use></svg></span>
+            <h3 data-edit="checklist.vehicle_title" data-edit-label="Vehicle checklist heading">For a vehicle</h3>
+            <ul>
+              <li data-edit="checklist.vehicle1" data-edit-label="Vehicle item 1">Make, model, year and approximate odometer reading.</li>
+              <li data-edit="checklist.vehicle2" data-edit-label="Vehicle item 2">Whether it runs, visible damage and any missing parts.</li>
+              <li data-edit="checklist.vehicle3" data-edit-label="Vehicle item 3">Current location, a few photos and any registration or ownership records you have.</li>
+            </ul>
+          </article>
+          <article class="checklist-card">
+            <span class="service-icon"><svg aria-hidden="true"><use href="assets/icons.svg#machine"></use></svg></span>
+            <h3 data-edit="checklist.machinery_title" data-edit-label="Machinery checklist heading">For machinery</h3>
+            <ul>
+              <li data-edit="checklist.machine1" data-edit-label="Machinery item 1">Equipment type, brand or model and approximate size or weight.</li>
+              <li data-edit="checklist.machine2" data-edit-label="Machinery item 2">Working condition, missing components and photos from different sides.</li>
+              <li data-edit="checklist.machine3" data-edit-label="Machinery item 3">Site location, access for loading and whether the machine is assembled.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section enquiry-section" id="enquiry" aria-labelledby="enquiry-title" data-content-section="Quote enquiry">
       <div class="container">
         <div class="enquiry-shell">
           <div class="enquiry-intro">
-            <p class="eyebrow section-label">Sell to us</p>
-            <h2 id="enquiry-title">Get a quote</h2>
-            <p>Send us a few details about your vehicle or machinery to start the conversation.</p>
+            <p class="eyebrow section-label" data-edit="quote.label" data-edit-label="Section label">Sell to us</p>
+            <h2 id="enquiry-title" data-edit="quote.title" data-edit-label="Section heading">Get a quote</h2>
+            <p data-edit="quote.description" data-edit-kind="multiline" data-edit-label="Quote introduction">Share the basics about your vehicle or machinery to start the conversation. For photos or urgent questions, reach us directly on WhatsApp or by phone.</p>
             <div class="enquiry-direct">
               <a href="tel:+919090705998">
                 <span class="direct-icon"><svg aria-hidden="true"><use href="assets/icons.svg#phone"></use></svg></span>
-                <span><small>Call us</small><strong>9090705998</strong></span>
+                <span><small data-edit="quote.call_hint" data-edit-label="Call prompt">Call us</small><strong>9090705998</strong></span>
               </a>
               <a href="https://wa.me/919090705998" target="_blank" rel="noopener noreferrer">
                 <span class="direct-icon"><svg aria-hidden="true"><use href="assets/icons.svg#whatsapp"></use></svg></span>
-                <span><small>Send photos and more details</small><strong>Chat on WhatsApp</strong></span>
+                <span><small data-edit="quote.whatsapp_hint" data-edit-label="WhatsApp description">Send photos and more details</small><strong data-edit="quote.whatsapp_title" data-edit-label="WhatsApp button">Chat on WhatsApp</strong></span>
               </a>
             </div>
           </div>
@@ -150,7 +189,7 @@
             <div><label for="area">Item location</label><input id="area" name="area" type="text" placeholder="Area or town" minlength="2" maxlength="100" required></div>
             <div><label for="details">Item details <span class="optional">Optional</span></label><textarea id="details" name="details" rows="3" maxlength="1000" placeholder="Make, model, year and current condition"></textarea></div>
             <div class="form-trap" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-            <p class="form-note">We’ll use your details to respond to this enquiry.</p>
+            <p class="form-note" data-edit="quote.privacy" data-edit-kind="multiline" data-edit-label="Form information note">We’ll use your details to respond to this enquiry. Share photos on WhatsApp and keep personal documents with you.</p>
             <div class="form-actions">
               <button class="button button-dark" id="enquiry-submit" type="submit" disabled hidden><span class="button-label">Continue on WhatsApp</span></button>
               <a class="text-action" id="enquiry-whatsapp" href="https://wa.me/919090705998" target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
@@ -161,40 +200,139 @@
       </div>
     </section>
 
-    <section class="section faq" aria-labelledby="faq-title">
-      <div class="container faq-layout">
-        <div>
-          <p class="eyebrow section-label">Common questions</p>
-          <h2 id="faq-title">Before you sell</h2>
+    <section class="section booking-section" id="booking" aria-labelledby="booking-title" data-content-section="Bookings and tracking">
+      <div class="container booking-layout">
+        <div class="booking-copy">
+          <p class="eyebrow section-label" data-edit="booking.label" data-edit-label="Section label">Book a slot</p>
+          <h2 id="booking-title" data-edit="booking.title" data-edit-label="Section heading">Request an inspection or callback</h2>
+          <p class="section-intro" data-edit="booking.description" data-edit-label="Booking introduction" data-edit-kind="multiline">Choose a preferred date and time window. The team will review your request and can confirm an appointment once they’ve checked the details.</p>
+          <ul class="booking-types">
+            <li><span class="service-icon"><svg aria-hidden="true"><use href="assets/icons.svg#calendar"></use></svg></span><div><h3 data-edit="booking.inspection_title" data-edit-label="Inspection heading">Inspection request</h3><p data-edit="booking.inspection_copy" data-edit-kind="multiline" data-edit-label="Inspection details">Share where your item is kept so we can discuss a suitable visit.</p></div></li>
+            <li><span class="service-icon"><svg aria-hidden="true"><use href="assets/icons.svg#phone"></use></svg></span><div><h3 data-edit="booking.callback_title" data-edit-label="Callback heading">Callback request</h3><p data-edit="booking.callback_copy" data-edit-kind="multiline" data-edit-label="Callback details">Choose a good time for the team to call about what you’re selling.</p></div></li>
+          </ul>
+
+          <details id="track-booking" class="booking-tracker">
+            <summary><span data-edit="booking.tracker_title" data-edit-label="Tracker heading">Track a booking</span></summary>
+            <p data-edit="booking.tracker_copy" data-edit-kind="multiline" data-edit-label="Tracker introduction">Enter your booking reference and the mobile number used when you sent the request.</p>
+            <form id="booking-tracker-form" class="tracker-form" method="post" aria-label="Track a booking" hidden>
+              <div><label for="tracking-reference">Booking reference</label><input id="tracking-reference" name="reference" type="text" placeholder="AJ-XXXXXXXXXXXX" maxlength="15" autocapitalize="characters" spellcheck="false" required></div>
+              <div><label for="tracking-phone">Mobile number</label><input id="tracking-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" required></div>
+              <button class="button button-dark" type="submit" disabled>Check status</button>
+            </form>
+            <p id="tracking-status" class="form-status" role="status" hidden></p>
+            <noscript><p>Contact us on WhatsApp for a booking update.</p></noscript>
+          </details>
         </div>
-        <div class="faq-items">
-          <details><summary>Can I enquire about an accident-damaged vehicle?</summary><p>Yes. Choose Scrap vehicle and tell us whether it runs, what damage it has and where it is located.</p></details>
-          <details><summary>Which machinery items can I enquire about?</summary><p>You can enquire about old industrial machinery, workshop equipment and machinery parts. Include the type, size and condition if you know them.</p></details>
-          <details><summary>How can I send photos of my vehicle or machinery?</summary><p>Open WhatsApp from the site and attach your photos to the message before you send it.</p></details>
-          <details><summary>Where are you located?</summary><p>Our address is Jobra Masjid Road, Cuttack, Odisha 753003. Call 9090705998 to discuss your item before visiting.</p></details>
+        <div class="booking-card">
+          <form id="booking-form" class="enquiry-form booking-form" method="post" aria-label="Request a booking">
+            <div class="form-pair">
+              <div>
+                <label for="booking-kind">Appointment type</label>
+                <select id="booking-kind" name="kind" required>
+                  <option value="">Select a type</option>
+                  <option value="inspection">Inspection</option>
+                  <option value="callback">Callback</option>
+                </select>
+              </div>
+              <div>
+                <label for="booking-category">What are you selling?</label>
+                <select id="booking-category" name="category" required>
+                  <option value="">Select a category</option>
+                  <option value="used_vehicle">Second-hand vehicle</option>
+                  <option value="scrap_vehicle">Scrap vehicle</option>
+                  <option value="scrap_machinery">Scrap machinery</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-pair">
+              <div><label for="booking-name">Full name</label><input id="booking-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="80" placeholder="Your name" required></div>
+              <div><label for="booking-phone">Mobile number</label><input id="booking-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="Your mobile number" required></div>
+            </div>
+            <div><label for="booking-area">Item location</label><input id="booking-area" name="area" type="text" minlength="2" maxlength="100" placeholder="Area or town" required></div>
+            <div class="form-pair">
+              <div><label for="booking-date">Preferred date</label><input id="booking-date" name="requested_date" type="date" required></div>
+              <div>
+                <label for="booking-window">Preferred window</label>
+                <select id="booking-window" name="requested_window" required>
+                  <option value="">Select a window</option>
+                  <option value="morning">Morning</option>
+                  <option value="afternoon">Afternoon</option>
+                  <option value="evening">Evening</option>
+                </select>
+              </div>
+            </div>
+            <div><label for="booking-details">Item details <span class="optional">Optional</span></label><textarea id="booking-details" name="details" rows="2" maxlength="1000" placeholder="Make, model, condition or anything we should know"></textarea></div>
+            <div class="form-trap" aria-hidden="true"><label for="booking-website">Website</label><input id="booking-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+            <p class="form-note" data-edit="booking.form_note" data-edit-kind="multiline" data-edit-label="Booking form note">Dates and time windows use India time. We’ll use your contact details to follow up on this request.</p>
+            <div class="form-actions">
+              <button class="button button-dark" id="booking-submit" type="submit" disabled hidden>Request a booking</button>
+              <a class="text-action" id="booking-whatsapp" href="https://wa.me/919090705998" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+            </div>
+            <p class="form-status" id="booking-status" role="status" tabindex="-1" hidden></p>
+            <div class="booking-receipt" id="booking-receipt" hidden>
+              <p>Save your reference so you can check your appointment status.</p>
+              <p class="receipt-reference"><strong id="receipt-reference"></strong> <button class="button button-outline" id="copy-booking-reference" type="button">Copy</button></p>
+              <p id="copy-booking-status" class="form-note" role="status" hidden></p>
+              <a class="text-action" id="go-to-tracker" href="#track-booking">Track this booking</a>
+            </div>
+          </form>
         </div>
       </div>
     </section>
+
+    <section class="section faq" id="questions" aria-labelledby="faq-title" data-content-section="Frequently asked questions">
+      <div class="container faq-layout">
+        <div>
+          <p class="eyebrow section-label" data-edit="faq.label" data-edit-label="Section label">Common questions</p>
+          <h2 id="faq-title" data-edit="faq.title" data-edit-label="Section heading">Before you sell</h2>
+        </div>
+        <div class="faq-items">
+          <details><summary><span data-edit="faq.q1" data-edit-label="Question 1">Can I enquire about an accident-damaged vehicle?</span></summary><p data-edit="faq.a1" data-edit-kind="multiline" data-edit-label="Answer 1">Yes. Choose Scrap vehicle and tell us whether it runs, what damage it has and where it is located.</p></details>
+          <details><summary><span data-edit="faq.q2" data-edit-label="Question 2">Which machinery items can I enquire about?</span></summary><p data-edit="faq.a2" data-edit-kind="multiline" data-edit-label="Answer 2">You can enquire about old industrial machinery, workshop equipment and machinery parts. Include the type, size and condition if you know them.</p></details>
+          <details><summary><span data-edit="faq.q3" data-edit-label="Question 3">What photos should I share?</span></summary><p data-edit="faq.a3" data-edit-kind="multiline" data-edit-label="Answer 3">Start with photos from a few angles and a close-up of any damage or missing parts. For machinery, include a photo of the equipment plate if available. Attach the photos to your WhatsApp enquiry.</p></details>
+          <details><summary><span data-edit="faq.q4" data-edit-label="Question 4">How can I tell whether my booking is confirmed?</span></summary><p data-edit="faq.a4" data-edit-kind="multiline" data-edit-label="Answer 4">Online booking requests include a reference. Enter it with the mobile number you submitted to see the status. If you booked on WhatsApp, ask for an update in that conversation.</p></details>
+          <details><summary><span data-edit="faq.q5" data-edit-label="Question 5">Can I change a booking?</span></summary><p data-edit="faq.a5" data-edit-kind="multiline" data-edit-label="Answer 5">Call or WhatsApp the team with your booking reference and suggest a different date or time window. Check the tracker again after talking to the team.</p></details>
+          <details><summary><span data-edit="faq.q6" data-edit-label="Question 6">What if my item cannot be moved?</span></summary><p data-edit="faq.a6" data-edit-kind="multiline" data-edit-label="Answer 6">Mention that in the form and share its current location. The team can discuss whether an inspection or collection is possible.</p></details>
+          <details><summary><span data-edit="faq.q7" data-edit-label="Question 7">What should I bring to an inspection?</span></summary><p data-edit="faq.a7" data-edit-kind="multiline" data-edit-label="Answer 7">Bring any vehicle or equipment records you have and ask the team which paperwork applies to your item before the appointment.</p></details>
+          <details><summary><span data-edit="faq.q8" data-edit-label="Question 8">Where are you based?</span></summary><p data-edit="faq.a8" data-edit-kind="multiline" data-edit-label="Answer 8">Find the address and map in our contact section. Call ahead to discuss your item or check a scheduled visit.</p></details>
+        </div>
+      </div>
+    </section>
+      <section class="section location-section" aria-labelledby="location-title" data-content-section="About and location">
+      <div class="container location-panel">
+        <div>
+          <p class="eyebrow section-label" data-edit="location.label" data-edit-label="Section label">About us</p>
+          <h2 id="location-title" data-edit="location.title" data-edit-label="Section heading">Based in Jobra, Cuttack</h2>
+          <p data-edit="location.description" data-edit-kind="multiline" data-edit-label="Business introduction">Al-Jeelan Automobiles buys second-hand vehicles, accident-damaged and scrap vehicles, and old machinery. Tell us where your item is and whether it can be moved so we can discuss the next step.</p>
+        </div>
+        <div class="location-details">
+          <span class="direct-icon"><svg aria-hidden="true"><use href="assets/icons.svg#pin"></use></svg></span>
+          <p class="location-address" data-edit="contact.address" data-edit-label="Business address">Jobra Masjid Road, Cuttack, Odisha 753003</p>
+          <a data-edit-href="contact.map" data-edit-href-label="Google Maps URL" class="button button-lime" href="https://www.google.com/maps/search/?api=1&amp;query=Jobra%20Masjid%20Road%2C%20Cuttack%2C%20Odisha%20753003" rel="noopener noreferrer" target="_blank"><span data-edit="location.directions" data-edit-label="Directions button">Get directions</span></a>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <footer id="contact" class="site-footer">
+  <footer id="contact" class="site-footer" data-content-section="Contact and footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-identity">
           <a class="brand" href="#top" aria-label="Al-Jeelan Automobiles home">
-            <img src="assets/mark.svg" width="43" height="43" alt="">
-            <span class="brand-text">Al-Jeelan<span>Automobiles</span></span>
+            <img src="assets/mark.svg" width="43" height="43" alt="" data-edit="brand.mark" data-edit-kind="image" data-edit-label="Logo image">
+            <span class="brand-text"><b data-edit="brand.name" data-edit-label="Business name">Al-Jeelan</b><span data-edit="brand.line" data-edit-label="Business name second line">Automobiles</span></span>
           </a>
-          <p>Buyers of used vehicles, scrap vehicles and machinery in Cuttack.</p>
+          <p data-edit="footer.description" data-edit-kind="multiline" data-edit-label="Footer business description">Buyers of used vehicles, scrap vehicles and machinery in Cuttack.</p>
         </div>
         <div class="footer-contact">
-          <h2>Contact us</h2>
+          <h2 data-edit="footer.contact_heading" data-edit-label="Contact heading">Contact us</h2>
           <a href="tel:+919090705998"><svg aria-hidden="true"><use href="assets/icons.svg#phone"></use></svg>9090705998</a>
           <a href="mailto:aljeelanautomobiles@gmail.com"><svg aria-hidden="true"><use href="assets/icons.svg#mail"></use></svg>aljeelanautomobiles@gmail.com</a>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Jobra%20Masjid%20Road%2C%20Cuttack%2C%20Odisha%20753003" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="assets/icons.svg#pin"></use></svg><span>Jobra Masjid Road, Cuttack,<br>Odisha 753003</span></a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Jobra%20Masjid%20Road%2C%20Cuttack%2C%20Odisha%20753003" target="_blank" rel="noopener noreferrer" data-edit-href="contact.map" data-edit-href-label="Map link"><svg aria-hidden="true"><use href="assets/icons.svg#pin"></use></svg><span data-edit="contact.address" data-edit-label="Address">Jobra Masjid Road, Cuttack, Odisha 753003</span></a>
         </div>
         <div class="footer-social">
-          <h2>Share this site</h2>
+          <h2 data-edit="footer.share" data-edit-label="Share heading">Share this site</h2>
           <div class="social-row">
             <a class="social-button" id="share-whatsapp" href="https://api.whatsapp.com/send?text=Al-Jeelan%20Automobiles%20in%20Cuttack" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp"><svg aria-hidden="true"><use href="assets/icons.svg#whatsapp"></use></svg></a>
             <a class="social-button" id="share-facebook" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook" hidden><svg aria-hidden="true"><use href="assets/icons.svg#facebook"></use></svg></a>
@@ -207,21 +345,27 @@
           </div>
         </div>
       </div>
-      <div class="footer-bottom"><p>© Al-Jeelan Automobiles</p><a href="admin/">Admin login</a></div>
+      <div class="footer-bottom"><p data-edit="footer.copyright" data-edit-label="Copyright text">© Al-Jeelan Automobiles</p><a href="admin/">Admin login</a></div>
     </div>
   </footer>
+
+  <nav class="mobile-actions" aria-label="Quick contact">
+    <a href="tel:+919090705998"><svg aria-hidden="true"><use href="assets/icons.svg#phone"></use></svg><span>Call</span></a>
+    <a href="https://wa.me/919090705998" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="assets/icons.svg#whatsapp"></use></svg><span>WhatsApp</span></a>
+    <a class="mobile-book" href="#booking"><svg aria-hidden="true"><use href="assets/icons.svg#calendar"></use></svg><span>Book a slot</span></a>
+  </nav>
 
   <button class="chat-toggle" type="button" id="chat-toggle" aria-expanded="false" aria-controls="chat-panel" hidden>
     <svg aria-hidden="true"><use href="assets/icons.svg#chat"></use></svg><span>Chat</span>
   </button>
-  <aside id="chat-panel" class="chat-panel" aria-labelledby="chat-title" hidden>
+  <aside id="chat-panel" class="chat-panel" data-content-section="Automated chat" aria-labelledby="chat-title" hidden>
     <div class="chat-header">
       <img src="assets/mark.svg" width="34" height="34" alt="">
-      <div><h2 id="chat-title">Al-Jeelan Automobiles</h2><p>Automated help</p></div>
+      <div><h2 id="chat-title" data-edit="chat.title" data-edit-label="Chat title">Al-Jeelan Automobiles</h2><p>Automated help</p></div>
       <button class="icon-button chat-close" id="chat-close" type="button" aria-label="Close chat"><svg aria-hidden="true"><use href="assets/icons.svg#close"></use></svg></button>
     </div>
     <div class="chat-log" id="chat-log" role="log" aria-label="Chat messages" aria-live="polite" tabindex="0">
-      <p class="chat-message">Hi! What are you looking to sell?</p>
+      <p class="chat-message" data-edit="chat.welcome" data-edit-label="Welcome message" data-edit-kind="multiline">Hi! I can help with what we buy, booking an inspection, or sending photos.</p>
     </div>
     <div class="chat-topics" aria-label="Quick chat topics">
       <button type="button" data-chat-topic="used_vehicle">Used vehicle</button>

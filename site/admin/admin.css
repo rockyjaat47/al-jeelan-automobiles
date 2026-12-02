@@ -63,6 +63,7 @@ a { color: inherit; }
 .rail-caption { margin: 0 0 0.55rem 0.7rem; color: #bccac2; font-size: 0.8rem; }
 .rail-links { display: grid; gap: 0.35rem; }
 .rail-links button, .rail-footer a, .rail-footer button {
+  min-height: 2.75rem;
   border: 0;
   border-radius: 0.6rem;
   padding: 0.65rem 0.7rem;
@@ -156,6 +157,10 @@ td time { white-space: nowrap; }
 .badge { display: inline-block; padding: 0.24rem 0.48rem; border-radius: 0.4rem; color: #39443f; background: #eef0eb; font-size: 0.84rem; font-weight: 690; white-space: nowrap; }
 .badge.new { color: #304e16; background: #e8f5c8; }
 .badge.contacted { color: #174b44; background: #ddf2ec; }
+.badge.requested { color: #66501c; background: #fff2c9; }
+.badge.confirmed { color: #174b44; background: #ddf2ec; }
+.badge.completed { color: #304e16; background: #e8f5c8; }
+.badge.cancelled { color: #862f2d; background: #f9e8e6; }
 .pagination { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-top: 1rem; }
 .pagination > div { display: flex; gap: 0.5rem; }
 
@@ -163,6 +168,11 @@ td time { white-space: nowrap; }
 .settings-panel fieldset > button, #edit-enquiry-fields > button { justify-self: start; }
 .field-help { margin-top: -0.5rem; font-size: 0.88rem; }
 .form-divider { margin: 0.35rem 0; border-top: 1px solid var(--line); }
+.booking-filters { grid-template-columns: minmax(7rem, 1fr) repeat(2, minmax(7rem, 9rem)) auto; }
+.booking-reference { font-variant-numeric: tabular-nums; }
+.booking-schedule-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+#edit-booking-fields > .button { justify-self: start; }
+.use-preferred-slot { margin-bottom: 0.1rem; }
 
 dialog { width: min(38rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; border: 1px solid var(--line); border-radius: 1rem; color: var(--ink); background: #fff; box-shadow: 0 15px 60px #101b1a42; }
 dialog::backdrop { background: #101b1aa8; }
@@ -188,6 +198,8 @@ dialog::backdrop { background: #101b1aa8; }
   .view-header { align-items: start; flex-direction: column; margin-bottom: 1rem; }
   .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .filters { grid-template-columns: minmax(0, 1fr) auto; }
+  .booking-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .booking-filters > button { grid-column: 1 / -1; }
   .search-field { grid-column: 1 / -1; }
   .table-wrap { margin-top: 0.65rem; overflow: visible; }
   table, tbody, tr { display: block; }
@@ -202,4 +214,5 @@ dialog::backdrop { background: #101b1aa8; }
 @media (max-width: 22rem) {
   .rail { grid-template-columns: 1fr; }
   #dashboard-nav { grid-row: 3; }
+  .booking-schedule-fields { grid-template-columns: 1fr; }
 }
