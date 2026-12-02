@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https:; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#101b1a">
+  <title>Admin · Al-Jeelan Automobiles</title>
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./admin.css">
+  <script type="module" src="./admin.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail" aria-label="Admin navigation">
+      <a class="brand" href="../" aria-label="Al-Jeelan Automobiles homepage">
+        <img class="brand-mark" src="../assets/mark.svg" alt="" width="42" height="42">
+        <span>Al-Jeelan<small>Automobiles</small></span>
+      </a>
+      <div id="dashboard-nav" hidden>
+        <p class="rail-caption">Workspace</p>
+        <nav class="rail-links">
+          <button type="button" data-view="enquiries" aria-current="page">Enquiries</button>
+          <button type="button" data-view="settings">Website settings</button>
+        </nav>
+      </div>
+      <div class="rail-footer">
+        <a href="../">View website</a>
+        <button type="button" id="sign-out" hidden>Sign out</button>
+      </div>
+    </aside>
+
+    <main id="main-content" class="main-content">
+      <section id="sign-in-view" class="login" aria-labelledby="sign-in-title">
+        <div class="login-card">
+          <h1 id="sign-in-title">Admin sign in</h1>
+          <p class="muted">Manage enquiries and update your website.</p>
+          <p id="setup-note" class="notice" hidden>Connect the site to your Supabase project to enable sign in. Setup instructions are in the project README.</p>
+          <noscript><p class="notice">Enable JavaScript to sign in and manage the website.</p></noscript>
+          <form id="sign-in-form">
+            <fieldset id="sign-in-fields" disabled>
+              <label>Email address<input name="email" type="email" autocomplete="username" required></label>
+              <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+              <button class="button primary" type="submit">Sign in</button>
+            </fieldset>
+          </form>
+          <p id="sign-in-feedback" class="feedback" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section id="enquiries-view" class="view" aria-labelledby="enquiries-title" hidden>
+        <header class="view-header">
+          <div>
+            <h1 id="enquiries-title" tabindex="-1">Enquiries</h1>
+            <p class="muted">Track requests received through the website.</p>
+          </div>
+          <button id="refresh-enquiries" class="button secondary" type="button">Refresh enquiries</button>
+        </header>
+
+        <dl class="metrics" aria-label="Enquiry totals">
+          <div class="metric"><dt>Total enquiries</dt><dd id="count-total">–</dd></div>
+          <div class="metric new"><dt>New</dt><dd id="count-new">–</dd></div>
+          <div class="metric"><dt>Contacted</dt><dd id="count-contacted">–</dd></div>
+          <div class="metric"><dt>Closed</dt><dd id="count-closed">–</dd></div>
+        </dl>
+
+        <section class="panel table-panel" aria-label="Enquiry inbox">
+          <form id="enquiry-filters" class="filters" role="search" aria-label="Filter enquiries">
+            <label class="search-field">Search enquiries<input id="search" name="search" type="search" placeholder="Name, phone, item or location" maxlength="80"></label>
+            <label class="status-field">Status<select id="status-filter" name="status">
+              <option value="all">All statuses</option>
+              <option value="new">New</option>
+              <option value="contacted">Contacted</option>
+              <option value="closed">Closed</option>
+            </select></label>
+            <button class="button secondary" type="submit">Search</button>
+          </form>
+          <p id="enquiries-feedback" class="feedback" aria-live="polite"></p>
+          <div class="table-wrap" id="table-wrap" hidden>
+            <table role="table">
+              <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Customer</th><th role="columnheader" scope="col">Item</th><th role="columnheader" scope="col">Received</th><th role="columnheader" scope="col">Status</th><th role="columnheader" scope="col"><span class="sr-only">Action</span></th></tr></thead>
+              <tbody id="enquiry-rows" role="rowgroup"></tbody>
+            </table>
+          </div>
+          <div class="pagination" id="pagination" hidden>
+            <p id="page-info" class="muted" aria-live="polite"></p>
+            <div>
+              <button class="button secondary" id="previous-page" type="button">Previous</button>
+              <button class="button secondary" id="next-page" type="button">Next</button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section id="settings-view" class="view" aria-labelledby="settings-title" hidden>
+        <header class="view-header">
+          <div>
+            <h1 id="settings-title" tabindex="-1">Website settings</h1>
+            <p class="muted">Update what visitors see on the public site.</p>
+          </div>
+          <button id="refresh-settings" class="button secondary" type="button">Reload settings</button>
+        </header>
+        <form id="settings-form" class="panel settings-panel">
+          <fieldset id="settings-fields" disabled>
+            <h2>Homepage announcement</h2>
+            <label>Announcement<textarea name="announcement" rows="3" maxlength="160" aria-describedby="announcement-help"></textarea></label>
+            <p class="muted field-help" id="announcement-help">Optional. Leave empty to hide the announcement.</p>
+
+            <div class="form-divider"></div>
+            <h2>Social profiles</h2>
+            <p class="muted field-help">Enter the full link for each business profile you want to show.</p>
+            <label>Instagram<input type="url" name="instagram_url" placeholder="https://www.instagram.com/…" maxlength="500"></label>
+            <label>Facebook<input type="url" name="facebook_url" placeholder="https://www.facebook.com/…" maxlength="500"></label>
+            <button class="button primary" type="submit">Save website settings</button>
+          </fieldset>
+          <p id="settings-feedback" class="feedback" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="enquiry-dialog" aria-labelledby="detail-title">
+    <div class="dialog-header">
+      <h2 id="detail-title">Enquiry details</h2>
+      <form method="dialog"><button class="button secondary" aria-label="Close enquiry details">Close</button></form>
+    </div>
+    <div class="dialog-body">
+      <dl id="detail-fields" class="details"></dl>
+      <div class="customer-actions">
+        <a id="call-customer" class="button secondary">Call customer</a>
+        <a id="whatsapp-customer" class="button secondary" target="_blank" rel="noopener noreferrer">WhatsApp customer</a>
+      </div>
+      <form id="edit-enquiry-form">
+        <fieldset id="edit-enquiry-fields">
+          <label>Status<select name="status">
+            <option value="new">New</option>
+            <option value="contacted">Contacted</option>
+            <option value="closed">Closed</option>
+          </select></label>
+          <label>Private notes<textarea name="notes" rows="3" maxlength="2000" aria-describedby="notes-help"></textarea></label>
+          <p class="muted field-help" id="notes-help">Visible to signed-in administrators.</p>
+          <button class="button primary" type="submit">Save enquiry</button>
+        </fieldset>
+      </form>
+      <p id="edit-feedback" class="feedback" aria-live="polite"></p>
+    </div>
+  </dialog>
+</body>
+</html>
