@@ -48,4 +48,4 @@ GitHub Pages is intended for showcases and restricts using it to run an online b
 
 ## Image credits
 
-The site uses original, illustrative vehicle photography generated with Codex ImageGen. The hero at `site/assets/hero.jpg` was prompted as a dark emerald compact SUV outside a Cuttack workshop in warm morning light. The three service images were prompted together as an editorial series featuring a silver second-hand hatchback, a burgundy accident-damaged car and a yellow excavator. The images illustrate the buying categories.
+The site uses original, illustrative vehicle photography generated with Codex ImageGen. The homepage hero at `site/assets/hero-scrap.jpg` is an AI-generated, illustrative photo of a scrap yard (sorted iron, copper, aluminium, batteries, a motor and pump, and old vehicles). The earlier hero at `site/assets/hero.jpg`, a dark emerald compact SUV, is kept but no longer used. The three service images were prompted together as an editorial series featuring a silver second-hand hatchback, a burgundy accident-damaged car and a yellow excavator. The images illustrate the buying categories.

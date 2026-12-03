@@ -100,7 +100,7 @@ html { scroll-behavior: smooth; }
 
 .hero { position: relative; isolation: isolate; background: var(--dark); color: #fafbf7; overflow: hidden; }
 .hero-image { position: absolute; z-index: -2; inset: 0 0 0 34%; background: #374440; }
-.hero-image img { width: 100%; height: 100%; object-fit: cover; object-position: 64% 57%; }
+.hero-image img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 60%; }
 .hero::after {
   content: "";
   position: absolute;
