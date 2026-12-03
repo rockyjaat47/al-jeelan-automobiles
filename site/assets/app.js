@@ -4,14 +4,14 @@ import { backendConfigured, dataApi, normalizePhone, setStatus, whatsappUrl } fr
 
 const categories = {
   used_vehicle: 'Second-hand vehicle',
-  scrap_vehicle: 'Scrap vehicle',
-  scrap_machinery: 'Scrap machinery',
+  scrap_vehicle: 'Old / scrap vehicle',
+  scrap_machinery: 'Scrap items & machinery',
 };
 
 const topicReplies = {
   used_vehicle: 'We buy all types of second-hand vehicles. Send the make, model, year and your area so the team can review the details.',
-  scrap_vehicle: 'We buy scrap and accident-damaged vehicles. Share the make, model, condition and location. You can attach photos in WhatsApp.',
-  scrap_machinery: 'We buy scrap machinery items. Share the equipment type, approximate size or weight, condition and location with the team.',
+  scrap_vehicle: 'We buy old, scrap and accident-damaged vehicles. Share the make, model, condition and location. You can attach photos in WhatsApp.',
+  scrap_machinery: 'We buy all types of scrap: iron, steel, copper, brass, aluminium, batteries, old machinery, motors and more. Share the type of scrap, approximate quantity or weight and location with the team. You can attach photos in WhatsApp.',
 };
 
 function setUpNavigation() {
@@ -205,10 +205,10 @@ function chatReply(message) {
   if (/\b(pickup|pick up|collect|tow|transport|delivery)\b/.test(text)) {
     return 'Share your area and a few details about your item on WhatsApp. The team can discuss inspection and transport with you.';
   }
-  if (/\b(machines?|machinery|equipment|excavators?|jcb|plant)\b/.test(text)) return topicReplies.scrap_machinery;
+  if (/\b(machines?|machinery|equipment|excavators?|jcb|plant|iron|steel|copper|brass|aluminium|aluminum|metal|batter(?:y|ies)|motors?|wires?|cables?|e-?waste|loha|tamba|items?)\b/.test(text)) return topicReplies.scrap_machinery;
   if (/\b(scrap|damage[d]?|accident|kabadi|non[- ]running)\b/.test(text)) return topicReplies.scrap_vehicle;
   if (/\b(used|second[- ]hand|cars?|bikes?|trucks?|vehicles?|scooters?|gaadi|gadi)\b/.test(text)) return topicReplies.used_vehicle;
-  return 'I can help with second-hand vehicles, scrap vehicles, scrap machinery, or how to reach the team. For a specific enquiry, continue on WhatsApp.';
+  return 'We buy all types of scrap items, machinery, and old, scrap or second-hand vehicles. I can also help you reach the team. For a specific enquiry, continue on WhatsApp.';
 }
 
 function setUpChat() {
@@ -253,7 +253,7 @@ function setUpChat() {
       if (!Object.hasOwn(categories, category)) return;
       appendMessage(categories[category], true);
       appendMessage(topicReplies[category]);
-      const item = category === 'scrap_machinery' ? 'some scrap machinery' : `a ${categories[category].toLowerCase()}`;
+      const item = category === 'scrap_machinery' ? 'some scrap items / machinery' : `a ${categories[category].toLowerCase()}`;
       whatsappLink.href = whatsappUrl(`Hi Al-Jeelan Automobiles! I’d like to enquire about selling ${item}.`);
     });
   }

@@ -13,7 +13,7 @@ const trackForm = $('#booking-tracker-form');
 const trackStatus = $('#tracking-status');
 const trackSubmit = trackForm.querySelector('button[type="submit"]');
 const kinds = { inspection: 'Inspection', callback: 'Callback' };
-const categories = { used_vehicle: 'Second-hand vehicle', scrap_vehicle: 'Scrap vehicle', scrap_machinery: 'Scrap machinery' };
+const categories = { used_vehicle: 'Second-hand vehicle', scrap_vehicle: 'Old / scrap vehicle', scrap_machinery: 'Scrap items & machinery' };
 const windows = { morning: 'Morning', afternoon: 'Afternoon', evening: 'Evening' };
 const labels = { requested: 'Awaiting confirmation', confirmed: 'Confirmed', completed: 'Completed', cancelled: 'Cancelled' };
 const indiaDate = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' });

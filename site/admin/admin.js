@@ -15,8 +15,8 @@ const sections = [...document.querySelectorAll('.view')];
 const navButtons = [...document.querySelectorAll('[data-view]')];
 const categories = {
   used_vehicle: 'Second-hand vehicle',
-  scrap_vehicle: 'Scrap vehicle',
-  scrap_machinery: 'Scrap machinery',
+  scrap_vehicle: 'Old / scrap vehicle',
+  scrap_machinery: 'Scrap items & machinery',
 };
 const statuses = { new: 'New', contacted: 'Contacted', closed: 'Closed' };
 const enquiryColumns = 'id,name,phone,category,area,details,status,notes,created_at,updated_at';

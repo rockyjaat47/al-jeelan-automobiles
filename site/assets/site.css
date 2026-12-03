@@ -402,3 +402,24 @@ img[data-edit="brand.mark"] { border-radius: 12px; object-fit: contain; }
   body:has(main input:focus, main select:focus, main textarea:focus) :is(.mobile-actions, .chat-toggle) { visibility: hidden; }
   body:has(.chat-form input:focus) .chat-panel { bottom: max(10px, env(safe-area-inset-bottom)); max-height: calc(100dvh - 25px); }
 }
+
+/* Scrap items focus */
+.hero h1 { font-size: clamp(2.9rem, 5.2vw, 5rem); }
+.hero-scrap-tags { display: flex; flex-wrap: wrap; gap: 8px; max-width: 560px; margin: 20px 0 0; padding: 0; list-style: none; }
+.hero-scrap-tags li { padding: 6px 13px; border: 1px solid #dffc6366; border-radius: 999px; background: #dffc6314; color: #f1f7e6; font-size: .86rem; font-weight: 700; }
+.hero-description { max-width: 520px; }
+.scrap-items { background: var(--dark); color: #fafbf7; }
+.scrap-items .section-label { color: var(--lime); }
+.scrap-items .section-heading > p { color: #c9d4cb; max-width: 380px; }
+.scrap-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 18px); margin: 0; padding: 0; list-style: none; }
+.scrap-tile { position: relative; padding: 22px 20px 22px 22px; border: 1px solid #2c3f38; border-radius: 16px; background: #1b2d27; }
+.scrap-tile::before { content: ""; display: block; width: 28px; height: 4px; margin-bottom: 14px; border-radius: 2px; background: var(--lime); }
+.scrap-tile h3 { font-size: clamp(1.05rem, 1.6vw, 1.22rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.2; }
+.scrap-tile p { margin-top: 7px; color: #b9c6bd; font-size: .93rem; }
+.scrap-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 30px; }
+.scrap-cta .button-dark { background: var(--lime); color: #18271d; }
+.scrap-cta .button-dark:hover { background: var(--lime-hover); }
+.scrap-cta .text-action { color: var(--lime); }
+.scrap-cta .text-action:hover { color: #fff; }
+@media (max-width: 900px) { .scrap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .scrap-grid { gap: 10px; } .scrap-tile { padding: 16px 14px; } .scrap-tile p { font-size: .84rem; } }
